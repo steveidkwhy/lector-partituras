@@ -1,0 +1,29 @@
+# Plan del proyecto
+
+## Contenido del nivel 1
+
+| Unidad | Notas | Melodía de recompensa (dominio público) |
+|---|---|---|
+| 1. Clave de sol | Do4 – Sol5 | Himno a la alegría (Beethoven) |
+| 2. Clave de fa | Fa2 – Do4 | Old Hundredth |
+| 3. Ambas claves | Fa2 – Sol5 | Amazing Grace (adaptada) |
+| 4. Jazz | Notas de la escala de blues (Mi♭, Fa♯, Si♭…) en ambas claves | When the Saints Go Marching In / St. Louis Blues (1914) |
+
+El ritmo swing y los acordes quedan para niveles posteriores.
+
+## Equipo del usuario
+
+- Celular Android (Chrome): micrófono, MIDI y piano en pantalla.
+- Yamaha PSR-E313: 61 teclas (MIDI 36–96 = Do2 a Do7), conexión USB TO HOST.
+  En sus manuales Yamaha llama "C3" al Do central; la app lo llama Do4
+  (numeración científica). El número MIDI es el mismo (60).
+
+## Etapas
+
+1. ✅ Prototipo de las tres entradas y pantalla de nota recibida (falta prueba con piano real).
+2. Configuración del teclado: rango (25/49/61/76/88 o detectado), corrección de octava.
+3. Pentagrama (VexFlow) y ejercicio principal.
+4. Unidades en JSON, repaso de notas falladas, estadísticas.
+5. Test inicial de ubicación y tests finales (85 %).
+6. Melodías de recompensa.
+7. Guardar, exportar e importar el progreso; pulido para celular.
