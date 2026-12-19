@@ -1,0 +1,155 @@
+/* Estilos: pensados primero para celular, letra grande y alto contraste. */
+
+:root {
+  --fondo: #f6f4ef;
+  --tarjeta: #ffffff;
+  --texto: #1b1b1b;
+  --suave: #5b5b5b;
+  --primario: #1f3a5f;
+  --correcto: #1e7a3c;
+  --error: #b3261e;
+  --borde: #d9d4c7;
+  --radio: 14px;
+  font-size: 18px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.45;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.cabecera {
+  background: var(--primario);
+  color: #fff;
+  padding: 1rem 1.1rem 0.9rem;
+}
+.cabecera h1 { margin: 0; font-size: 1.4rem; }
+.subtitulo { margin: 0.2rem 0 0; opacity: 0.85; font-size: 0.9rem; }
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0.8rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+}
+
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1rem;
+}
+.tarjeta h2 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+.tarjeta h3 { margin: 1.2rem 0 0.4rem; font-size: 1rem; }
+
+/* Nota recibida */
+.nota-recibida { text-align: center; position: sticky; top: 0; z-index: 2; }
+.nota-grande {
+  font-size: clamp(3.5rem, 18vw, 6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--primario);
+  transition: transform 0.1s;
+}
+.nota-grande.pulso { transform: scale(1.08); }
+.nota-detalle { color: var(--suave); min-height: 1.5em; }
+.historial {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+}
+.historial li {
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+/* Controles */
+.boton {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 0.5rem 0;
+  border: 2px solid var(--primario);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--primario);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.boton.principal { background: var(--primario); color: #fff; }
+.boton:disabled { opacity: 0.5; cursor: default; }
+
+.campo { display: block; margin: 0.8rem 0 0.2rem; }
+.campo span { display: block; margin-bottom: 0.3rem; }
+.campo input[type="range"], .campo select { width: 100%; min-height: 44px; font-size: 1rem; }
+.campo.casilla { display: flex; gap: 0.6rem; align-items: flex-start; }
+.campo.casilla input { width: 24px; height: 24px; flex: none; margin-top: 0.15rem; }
+
+.estado { color: var(--suave); margin: 0.3rem 0; }
+.estado.ok { color: var(--correcto); }
+.estado.alerta { color: var(--error); font-weight: 600; }
+.ayuda { color: var(--suave); font-size: 0.85rem; margin: 0.2rem 0 0.4rem; }
+.lectura { font-variant-numeric: tabular-nums; color: var(--suave); text-align: center; }
+.privacidad { text-align: center; color: var(--suave); font-size: 0.85rem; }
+
+/* Medidor de volumen */
+.medidor {
+  position: relative;
+  height: 22px;
+  background: #ece8de;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 0.8rem;
+}
+.medidor-nivel { height: 100%; width: 0; background: var(--correcto); transition: width 0.05s; }
+.medidor-nivel.bajo { background: #9aa5b1; }
+.medidor-umbral { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--error); }
+
+/* Piano */
+.piano-desplazable { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.piano {
+  position: relative;
+  height: 160px;
+  min-width: 560px;
+  user-select: none;
+  touch-action: manipulation;
+}
+.tecla {
+  position: absolute;
+  top: 0;
+  border: 1px solid #333;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+}
+.tecla.blanca {
+  height: 100%;
+  background: #fff;
+  border-radius: 0 0 6px 6px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+  font-size: 0.75rem;
+  color: var(--suave);
+}
+.tecla.negra { height: 60%; background: #222; z-index: 1; border-radius: 0 0 4px 4px; }
+.tecla.resaltada.blanca { background: #cfe3ff; }
+.tecla.resaltada.negra { background: #3d6db3; }

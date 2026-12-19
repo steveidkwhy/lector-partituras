@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3a5f">
+  <title>Lector de partituras · Prueba de entradas</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1>Prueba de entradas</h1>
+    <p class="subtitulo">Etapa 1 · toca una nota por cualquier entrada</p>
+  </header>
+
+  <main>
+    <!-- Nota recibida, en grande para leerla desde el atril -->
+    <section class="tarjeta nota-recibida" aria-live="polite">
+      <div id="nota-grande" class="nota-grande">—</div>
+      <div id="nota-detalle" class="nota-detalle">Esperando una nota…</div>
+      <ol id="historial" class="historial" aria-label="Últimas notas"></ol>
+    </section>
+
+    <!-- MICRÓFONO -->
+    <section class="tarjeta">
+      <h2>🎤 Micrófono</h2>
+      <p id="mic-estado" class="estado">Apagado.</p>
+      <button id="mic-boton" class="boton principal" type="button">Activar micrófono</button>
+
+      <div id="mic-panel" hidden>
+        <div class="medidor" aria-hidden="true">
+          <div id="mic-nivel" class="medidor-nivel"></div>
+          <div id="mic-umbral-marca" class="medidor-umbral"></div>
+        </div>
+        <p id="mic-lectura" class="lectura">—</p>
+
+        <h3>Calibración</h3>
+        <label class="campo">
+          <span>Volumen mínimo: <strong id="umbral-valor"></strong> dB</span>
+          <input id="umbral" type="range" min="-80" max="-15" step="1">
+        </label>
+        <p class="ayuda">Los sonidos más débiles que la línea roja se ignoran. Súbelo si detecta notas sin tocar; bájalo si no te oye.</p>
+        <button id="medir-silencio" class="boton" type="button">Medir el silencio del cuarto (3 s)</button>
+
+        <label class="campo">
+          <span>Afinación de referencia (La): <strong id="la-valor"></strong> Hz</span>
+          <input id="la" type="range" min="430" max="450" step="0.5">
+        </label>
+        <p class="ayuda">440 Hz es lo normal. Si tu piano está algo desafinado, toca un La y mantenlo.</p>
+        <button id="afinar-la" class="boton" type="button">Afinar con un La (mantenlo 2 s)</button>
+        <p id="calibracion-mensaje" class="estado"></p>
+
+        <label class="campo casilla">
+          <input id="esperando" type="checkbox">
+          <span>Simular ejercicio: la app no suena mientras espera tu respuesta</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- MIDI -->
+    <section class="tarjeta">
+      <h2>🎹 Teclado MIDI (USB o Bluetooth)</h2>
+      <p id="midi-estado" class="estado">—</p>
+      <button id="midi-boton" class="boton principal" type="button">Buscar teclados MIDI</button>
+      <div id="midi-panel" hidden>
+        <label class="campo">
+          <span>Teclado</span>
+          <select id="midi-lista"></select>
+        </label>
+        <label class="campo">
+          <span>Corrección de octava</span>
+          <select id="octava">
+            <option value="-2">−2 octavas</option>
+            <option value="-1">−1 octava</option>
+            <option value="0">Sin corrección</option>
+            <option value="1">+1 octava</option>
+            <option value="2">+2 octavas</option>
+          </select>
+        </label>
+        <p class="ayuda">Toca el Do central. Si aparece Do3 o Do5 en vez de Do4, corrige aquí.</p>
+      </div>
+    </section>
+
+    <!-- PIANO EN PANTALLA -->
+    <section class="tarjeta">
+      <h2>📱 Piano en pantalla</h2>
+      <p id="piano-aviso" class="estado"></p>
+      <div class="piano-desplazable"><div id="piano"></div></div>
+    </section>
+
+    <p class="privacidad">🔒 El audio del micrófono se analiza en tu dispositivo. No se graba ni se envía a ningún sitio.</p>
+  </main>
+
+  <script type="module" src="js/pantallas/prueba-entradas.js"></script>
+</body>
+</html>
