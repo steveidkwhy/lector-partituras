@@ -11,6 +11,14 @@
 
 El ritmo swing y los acordes quedan para niveles posteriores.
 
+## Entradas
+
+- **Principal:** piano en pantalla. Permite estudiar en cualquier lugar, sin piano.
+- **Opcional:** micrófono, para responder tocando el piano real.
+- **Opcional:** teclado MIDI (USB o Bluetooth).
+
+Las tres entregan la nota en el mismo formato. Los ejercicios no dependen de la entrada.
+
 ## Equipo del usuario
 
 - Celular Android (Chrome): micrófono, MIDI y piano en pantalla.

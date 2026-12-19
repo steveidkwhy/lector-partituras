@@ -21,9 +21,17 @@
       <ol id="historial" class="historial" aria-label="Últimas notas"></ol>
     </section>
 
-    <!-- MICRÓFONO -->
+    <!-- PIANO EN PANTALLA: la forma principal de responder -->
     <section class="tarjeta">
-      <h2>🎤 Micrófono</h2>
+      <h2>📱 Piano en pantalla</h2>
+      <p id="piano-aviso" class="estado"></p>
+      <div class="piano-desplazable"><div id="piano"></div></div>
+    </section>
+
+    <!-- MICRÓFONO (opcional: para practicar con tu piano real) -->
+    <details class="tarjeta opcional">
+      <summary><h2>🎤 Micrófono <span class="etiqueta">(opcional)</span></h2></summary>
+      <p class="ayuda">Para responder tocando tu piano real. Sin piano a mano, usa el piano en pantalla.</p>
       <p id="mic-estado" class="estado">Apagado.</p>
       <button id="mic-boton" class="boton principal" type="button">Activar micrófono</button>
 
@@ -55,7 +63,7 @@
           <span>Simular ejercicio: la app no suena mientras espera tu respuesta</span>
         </label>
       </div>
-    </section>
+    </details>
 
     <!-- MIDI (opcional: la app funciona igual sin él) -->
     <details class="tarjeta opcional">
@@ -81,13 +89,6 @@
         <p class="ayuda">Toca el Do central. Si aparece Do3 o Do5 en vez de Do4, corrige aquí.</p>
       </div>
     </details>
-
-    <!-- PIANO EN PANTALLA -->
-    <section class="tarjeta">
-      <h2>📱 Piano en pantalla</h2>
-      <p id="piano-aviso" class="estado"></p>
-      <div class="piano-desplazable"><div id="piano"></div></div>
-    </section>
 
     <p class="privacidad">🔒 El audio del micrófono se analiza en tu dispositivo. No se graba ni se envía a ningún sitio.</p>
   </main>
