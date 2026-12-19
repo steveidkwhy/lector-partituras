@@ -123,7 +123,16 @@ main {
 .medidor-umbral { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--error); }
 
 /* Piano */
-.piano-desplazable { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.piano-desplazable { overflow-x: hidden; } /* se mueve solo con las flechas */
+.piano-flechas { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.4rem; }
+.flecha {
+  min-width: 96px; min-height: 48px;
+  border: 2px solid var(--primario); border-radius: 10px;
+  background: var(--primario); color: #fff;
+  font-size: 1rem; font-weight: 600; cursor: pointer;
+}
+.flecha:disabled { background: #fff; color: var(--borde); border-color: var(--borde); cursor: default; }
+.piano-visible { font-variant-numeric: tabular-nums; color: var(--suave); text-align: center; font-size: 0.95rem; }
 .piano {
   position: relative;
   height: 160px;

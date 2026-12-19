@@ -165,7 +165,7 @@ function actualizarAvisoPiano() {
   const silenciado = !bus.puedeSonar();
   mostrarEstado($('piano-aviso'), silenciado
     ? '🔇 Sin sonido: el micrófono está esperando tu respuesta (evita que se escuche a sí mismo).'
-    : 'Toca las teclas. Desliza a los lados para ver más.', silenciado ? 'alerta' : '');
+    : 'Toca las teclas. Usa las flechas para ver otras octavas.', silenciado ? 'alerta' : '');
 }
 actualizarAvisoPiano();
 

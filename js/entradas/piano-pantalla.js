@@ -1,19 +1,68 @@
 // Piano en pantalla: teclas que se tocan con el dedo o el ratón.
+//
+// El teclado NO se desliza con el dedo (así nunca se toca una tecla sin
+// querer). Se mueve con las flechas de arriba, una octava cada vez.
 
-import { esTeclaNegra, nombreSinOctava } from '../nucleo/notas.js';
+import { esTeclaNegra, nombreSinOctava, nombreNota } from '../nucleo/notas.js';
 
 export class PianoPantalla {
   constructor(contenedor, bus, sintetizador, { desde = 48, hasta = 72 } = {}) {
     this.contenedor = contenedor;
+    this.caja = contenedor.parentElement; // la "ventana" por donde se ve el teclado
     this.bus = bus;
     this.sintetizador = sintetizador;
+    this.crearFlechas();
     this.dibujar(desde, hasta);
+    this.caja.addEventListener('scroll', () => this.actualizarFlechas(), { passive: true });
+    window.addEventListener('resize', () => this.actualizarFlechas());
+  }
+
+  crearFlechas() {
+    const barra = document.createElement('div');
+    barra.className = 'piano-flechas';
+    barra.innerHTML = `
+      <button type="button" class="flecha" data-dir="-1" aria-label="Mover el teclado a la izquierda (más grave)">◀ <span>Grave</span></button>
+      <span class="piano-visible" aria-live="polite"></span>
+      <button type="button" class="flecha" data-dir="1" aria-label="Mover el teclado a la derecha (más agudo)"><span>Agudo</span> ▶</button>`;
+    this.caja.before(barra);
+    this.flechaIzq = barra.querySelector('[data-dir="-1"]');
+    this.flechaDer = barra.querySelector('[data-dir="1"]');
+    this.textoVisible = barra.querySelector('.piano-visible');
+    for (const flecha of [this.flechaIzq, this.flechaDer]) {
+      flecha.addEventListener('click', () => this.moverOctava(Number(flecha.dataset.dir)));
+    }
+  }
+
+  /** Ancho en píxeles de una tecla blanca. */
+  anchoBlanca() {
+    return this.contenedor.scrollWidth / this.blancas.length;
+  }
+
+  /** Mueve el teclado una octava (7 teclas blancas) a la izquierda (-1) o derecha (+1). */
+  moverOctava(direccion) {
+    const paso = 7 * this.anchoBlanca();
+    // Alinear con el Do más cercano, para que siempre se vea "de Do a Do".
+    const destino = Math.round((this.caja.scrollLeft + direccion * paso) / paso) * paso;
+    this.caja.scrollTo({ left: destino, behavior: 'smooth' });
+  }
+
+  actualizarFlechas() {
+    if (!this.blancas) return;
+    const maximo = this.caja.scrollWidth - this.caja.clientWidth;
+    this.flechaIzq.disabled = this.caja.scrollLeft <= 1;
+    this.flechaDer.disabled = this.caja.scrollLeft >= maximo - 1;
+    this.flechaIzq.parentElement.hidden = maximo <= 1; // todo cabe: sin flechas
+    const ancho = this.anchoBlanca();
+    const primera = Math.min(this.blancas.length - 1, Math.round(this.caja.scrollLeft / ancho));
+    const ultima = Math.min(this.blancas.length - 1, Math.floor((this.caja.scrollLeft + this.caja.clientWidth) / ancho) - 1);
+    this.textoVisible.textContent = `${nombreNota(this.blancas[primera])} – ${nombreNota(this.blancas[Math.max(primera, ultima)])}`;
   }
 
   dibujar(desde, hasta) {
     this.contenedor.innerHTML = '';
     this.contenedor.classList.add('piano');
     const blancas = [];
+    this.blancas = blancas;
     for (let m = desde; m <= hasta; m++) if (!esTeclaNegra(m)) blancas.push(m);
     const ancho = 100 / blancas.length;
     this.contenedor.style.minWidth = `${blancas.length * 40}px`; // teclas cómodas para el dedo
@@ -41,6 +90,7 @@ export class PianoPantalla {
       });
       this.contenedor.appendChild(tecla);
     }
+    requestAnimationFrame(() => this.actualizarFlechas());
   }
 
   tocar(midi) {
@@ -75,9 +125,10 @@ export class PianoPantalla {
     this.contenedor.classList.toggle('sin-nombres', !si);
   }
 
-  /** Desplaza el piano para que se vea su centro. */
-  centrar() {
-    const caja = this.contenedor.parentElement;
-    caja.scrollLeft = (caja.scrollWidth - caja.clientWidth) / 2;
+  /** Muestra la zona del teclado que empieza en esa nota (ej.: 48 = Do3). */
+  mostrarDesde(midi) {
+    const indice = Math.max(0, this.blancas.indexOf(midi));
+    this.caja.scrollLeft = indice * this.anchoBlanca();
+    this.actualizarFlechas();
   }
 }

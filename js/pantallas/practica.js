@@ -39,7 +39,8 @@ const midis = notas.map((n) => n.midi);
 const desde = Math.min(...midis) - (Math.min(...midis) % 12);
 const hasta = Math.max(...midis) + (12 - (Math.max(...midis) % 12)) % 12;
 const piano = new PianoPantalla($('piano'), bus, sintetizador, { desde, hasta });
-piano.centrar();
+// Empezar mostrando la octava del Do central (o la más cercana dentro del teclado).
+requestAnimationFrame(() => piano.mostrarDesde(Math.max(desde, Math.min(60, hasta - 12))));
 
 const nombresGuardados = config.nombresEnTeclas ?? true;
 $('nombres-teclas').checked = nombresGuardados;
