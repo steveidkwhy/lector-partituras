@@ -153,3 +153,11 @@ main {
 .tecla.negra { height: 60%; background: #222; z-index: 1; border-radius: 0 0 4px 4px; }
 .tecla.resaltada.blanca { background: #cfe3ff; }
 .tecla.resaltada.negra { background: #3d6db3; }
+
+/* Secciones opcionales, plegadas */
+.opcional summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.opcional summary::-webkit-details-marker { display: none; }
+.opcional summary::after { content: "▸"; font-size: 1.2rem; color: var(--suave); }
+.opcional[open] summary::after { content: "▾"; }
+.opcional summary h2 { margin: 0; }
+.etiqueta { font-weight: 400; color: var(--suave); font-size: 0.9rem; }

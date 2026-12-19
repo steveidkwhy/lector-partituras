@@ -57,9 +57,10 @@
       </div>
     </section>
 
-    <!-- MIDI -->
-    <section class="tarjeta">
-      <h2>🎹 Teclado MIDI (USB o Bluetooth)</h2>
+    <!-- MIDI (opcional: la app funciona igual sin él) -->
+    <details class="tarjeta opcional">
+      <summary><h2>🎹 Teclado MIDI <span class="etiqueta">(opcional)</span></h2></summary>
+      <p class="ayuda">Solo si conectas un teclado por cable USB o Bluetooth. No hace falta: el micrófono y el piano en pantalla bastan.</p>
       <p id="midi-estado" class="estado">—</p>
       <button id="midi-boton" class="boton principal" type="button">Buscar teclados MIDI</button>
       <div id="midi-panel" hidden>
@@ -79,7 +80,7 @@
         </label>
         <p class="ayuda">Toca el Do central. Si aparece Do3 o Do5 en vez de Do4, corrige aquí.</p>
       </div>
-    </section>
+    </details>
 
     <!-- PIANO EN PANTALLA -->
     <section class="tarjeta">

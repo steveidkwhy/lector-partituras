@@ -14,7 +14,8 @@ El ritmo swing y los acordes quedan para niveles posteriores.
 ## Equipo del usuario
 
 - Celular Android (Chrome): micrófono, MIDI y piano en pantalla.
-- Yamaha PSR-E313: 61 teclas (MIDI 36–96 = Do2 a Do7), conexión USB TO HOST.
+- Yamaha PSR-E313: 61 teclas (MIDI 36–96 = Do2 a Do7). Se usará por MICRÓFONO;
+  MIDI queda como opción (no tiene cómo conectarlo por ahora).
   En sus manuales Yamaha llama "C3" al Do central; la app lo llama Do4
   (numeración científica). El número MIDI es el mismo (60).
 
