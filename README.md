@@ -53,6 +53,7 @@ js/audio/seguidor-notas.js cuándo empieza una nota nueva
 js/audio/calibracion.js    volumen mínimo y afinación de referencia
 js/audio/sintetizador.js   sonido de piano
 js/pantallas/              una carpeta por pantalla
+cancionero/                cancionero de acordes (ver abajo)
 pruebas/                   pruebas automáticas
 ```
 
@@ -66,3 +67,34 @@ No se graba ni se envía a ningún sitio.
 Edita `niveles/nivel1.json`. Cada unidad tiene un `pentagrama` (`sol`, `fa`
 o `piano`) y sus `notas` agrupadas por clave, escritas como `"Do4"`,
 `"Mi♭4"` o `"Fa♯3"`. No hace falta tocar el código.
+
+## Cancionero (acordes del repertorio)
+
+En `cancionero/` hay una segunda app para el grupo de alabanza:
+<https://steveidkwhy.github.io/lector-partituras/cancionero/>
+
+- Repertorio por **inicial (A–Z)**, por **artista** o por **tono**, y filtro **tono mayor / tono menor**.
+- Cada canción va por **secciones**: intro, estrofa, precoro, coro, puente, interludio y final.
+- **Cambiar de tono** con −½ / +½ o eligiendo el tono en la lista. Cada celular recuerda el tono de cada canción.
+- Notación **Do Re Mi**, **C D E** o **números (1 2 3)**; tamaño de letra; modo **solo acordes**; tema oscuro.
+  La pantalla no se apaga mientras la canción está abierta.
+- **Editor**: botones con los acordes del tono para ponerlos donde está el cursor,
+  y **“Pegar canción completa”**, que entiende acordes escritos encima de la letra, acordes
+  entre corchetes y archivos ChordPro, y separa las secciones si dicen `CORO`, `ESTROFA`, etc.
+
+### Formato de las canciones
+
+Los acordes van entre corchetes justo antes de la sílaba donde cambian:
+
+```
+[Sol]Santo, santo es el [Re]Señor
+```
+
+Una línea solo con acordes (`[Sol] [Re] [Mim] [Do]`) se muestra como fila de acordes, útil para intro e interludios.
+
+### Dónde se guardan
+
+- `cancionero/canciones.json`: repertorio compartido, lo ve todo el que abre la app.
+- Lo que se agrega o edita desde el celular queda **en ese celular**. Para compartirlo:
+  *Compartir el repertorio → Exportar*, y el otro hace *Importar*.
+  Para que quede para todos, se reemplaza `cancionero/canciones.json` por el archivo exportado.

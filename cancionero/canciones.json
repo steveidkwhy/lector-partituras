@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "canciones": [
+    {
+      "id": "santo-santo-santo",
+      "titulo": "Santo, Santo, Santo",
+      "artista": "Himno tradicional",
+      "tono": "Re",
+      "compas": "4/4",
+      "bpm": 80,
+      "notas": "Música: John B. Dykes (1861). Letra en español: Juan Bautista Cabrera. Dominio público.",
+      "secciones": [
+        { "tipo": "intro", "texto": "[Re] [Sol] [Re] [La]" },
+        {
+          "tipo": "estrofa",
+          "texto": "[Re]Santo, Santo, [Sim]Santo, [Sol]Señor omni[Re]po[La]ten[Re]te,\n[Re]siempre el labio [Sim]mío [Mim]loores te [La]da[Mi]rá[La];\n[Re]Santo, Santo, [Sim]Santo, [Sol]te a[Re]doro [La]reve[Re]rente,\n[Sol]Dios en tres per[Re]sonas, [Sol]bendi[Re]ta Tri[La]ni[Re]dad."
+        },
+        { "tipo": "final", "texto": "[Sol]A - [Re]mén" }
+      ]
+    },
+    {
+      "id": "castillo-fuerte-es-nuestro-dios",
+      "titulo": "Castillo fuerte es nuestro Dios",
+      "artista": "Himno tradicional",
+      "tono": "Do",
+      "compas": "4/4",
+      "bpm": 76,
+      "notas": "Música y letra: Martín Lutero (1529). Letra en español: Juan Bautista Cabrera. Dominio público.",
+      "secciones": [
+        { "tipo": "intro", "texto": "[Do] [Fa] [Sol] [Do]" },
+        {
+          "tipo": "estrofa",
+          "texto": "[Do]Castillo fuerte es [Fa]nuestro [Do]Dios,\nde[Fa]fensa y [Sol]buen es[Do]cudo.\n[Do]Con su poder nos [Fa]libra[Do]rá\nen [Fa]este [Sol]trance a[Do]gudo.\n[Do]Con furia y con a[Sol]fán\n[Lam]acó[Mi]sa[Lam]nos Sa[Sol]tán:\n[Do]por armas deja [Fa]ver\nas[Do]tucia y [Sol]gran po[Do]der;\n[Fa]cual él no [Do]hay en la [Sol]tie[Do]rra."
+        },
+        { "tipo": "final", "texto": "[Fa] [Do] [Sol] [Do]" }
+      ]
+    },
+    {
+      "id": "ejemplo-tono-menor",
+      "titulo": "Ejemplo en tono menor (plantilla)",
+      "artista": "Ejemplo",
+      "tono": "Mim",
+      "compas": "4/4",
+      "bpm": 70,
+      "notas": "Plantilla para ver cómo se escriben las secciones. Bórrala cuando agregues tus canciones.",
+      "secciones": [
+        { "tipo": "intro", "texto": "[Mim] [Do] [Sol] [Re]  (x2)" },
+        { "tipo": "estrofa", "texto": "[Mim]Aquí va la [Do]letra de la es[Sol]trofa [Re]\n[Mim]con los acordes [Do]justo antes de la [Sol]sílaba [Re]" },
+        { "tipo": "precoro", "texto": "[Lam]El precoro [Do]sube un [Re]poco\n[Lam]antes de en[Do]trar al [Si7]coro" },
+        { "tipo": "coro", "texto": "[Do]Este es el [Re]coro\n[Sol]que todos [Si7]cantan\n[Mim]fuerte y a [Do]una [Re]voz [Mim]" },
+        { "tipo": "interludio", "texto": "[Mim] [Do] [Sol] [Re]" },
+        { "tipo": "final", "texto": "[Do] [Re] [Mim]" }
+      ]
+    }
+  ]
+}

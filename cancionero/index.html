@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3a5f">
+  <title>Cancionero</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="css/cancionero.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="cabecera-fila">
+      <h1>🎸 Cancionero</h1>
+      <button id="tema" class="boton-icono" type="button" aria-label="Cambiar tema claro u oscuro">🌙</button>
+    </div>
+    <p id="resumen" class="subtitulo">Cargando repertorio…</p>
+  </header>
+
+  <main>
+    <div class="buscador">
+      <input id="buscar" type="search" placeholder="Buscar por título, artista o letra" autocomplete="off" aria-label="Buscar canción">
+    </div>
+
+    <div class="pestanas" role="tablist" aria-label="Ordenar repertorio">
+      <button type="button" role="tab" data-vista="letra" aria-selected="true">A–Z</button>
+      <button type="button" role="tab" data-vista="artista" aria-selected="false">Artista</button>
+      <button type="button" role="tab" data-vista="tono" aria-selected="false">Tono</button>
+    </div>
+
+    <div class="filtros" role="group" aria-label="Filtrar por modo">
+      <button type="button" data-modo="todas" aria-pressed="true">Todas</button>
+      <button type="button" data-modo="mayor" aria-pressed="false">Tono mayor</button>
+      <button type="button" data-modo="menor" aria-pressed="false">Tono menor</button>
+    </div>
+
+    <nav id="indice" class="indice" aria-label="Saltar a"></nav>
+
+    <section id="lista" class="lista" aria-live="polite"></section>
+
+    <div class="acciones-lista">
+      <a class="boton principal" href="editor.html">＋ Nueva canción</a>
+      <details class="tarjeta opcional">
+        <summary><h2>Compartir el repertorio</h2></summary>
+        <p class="ayuda">Las canciones que agregas o editas se guardan en este dispositivo.
+          Para pasarlas a otro celular, expórtalas y envía el archivo (por WhatsApp, correo…).
+          El otro lo importa aquí mismo.</p>
+        <button id="exportar" class="boton" type="button">⬇ Exportar repertorio (.json)</button>
+        <label class="boton boton-archivo">⬆ Importar archivo
+          <input id="importar" type="file" accept=".json,application/json" hidden>
+        </label>
+        <p id="estado-archivo" class="estado"></p>
+      </details>
+    </div>
+  </main>
+
+  <script type="module" src="js/pantalla-lista.js"></script>
+</body>
+</html>

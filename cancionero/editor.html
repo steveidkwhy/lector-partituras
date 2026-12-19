@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3a5f">
+  <title>Editar canción · Cancionero</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="css/cancionero.css">
+</head>
+<body>
+  <header class="cabecera cabecera-compacta">
+    <div class="cabecera-fila">
+      <a id="volver" class="volver" href="index.html">← Cancelar</a>
+    </div>
+    <h1 id="encabezado">Nueva canción</h1>
+  </header>
+
+  <main>
+    <details id="pegar-caja" class="tarjeta opcional">
+      <summary><h2>📋 Pegar canción completa</h2></summary>
+      <p class="ayuda">Pega la canción como la tengas escrita: con los acordes en la línea de arriba de la letra,
+        o entre corchetes como <code>[Sol]Santo es el [Re]Señor</code>.
+        Si escribes <code>INTRO:</code>, <code>ESTROFA</code>, <code>PRECORO</code>, <code>CORO</code>,
+        <code>PUENTE</code>, <code>INTERLUDIO</code> o <code>FINAL</code> en una línea, se separa en secciones solo.</p>
+      <textarea id="pegar" class="texto-cancion" rows="12" spellcheck="false" placeholder="INTRO: G  D  Em  C
+
+ESTROFA 1
+G              D
+Tu fidelidad es grande
+Em            C
+Tu fidelidad incomparable es
+
+CORO
+..."></textarea>
+      <button id="convertir" type="button" class="boton principal">Convertir en secciones</button>
+      <p id="estado-pegar" class="estado"></p>
+    </details>
+
+    <section class="tarjeta">
+      <label class="campo"><span>Título *</span><input id="titulo" type="text" required></label>
+      <label class="campo"><span>Artista o autor</span><input id="artista" type="text" list="artistas" placeholder="Ej.: Marcos Witt, Himno tradicional"></label>
+      <datalist id="artistas"></datalist>
+      <div class="fila-campos">
+        <label class="campo"><span>Tono</span><select id="tono-raiz"></select></label>
+        <label class="campo"><span>Modo</span>
+          <select id="tono-modo"><option value="mayor">Mayor</option><option value="menor">Menor</option></select>
+        </label>
+      </div>
+      <div class="fila-campos">
+        <label class="campo"><span>BPM</span><input id="bpm" type="number" min="30" max="250" inputmode="numeric"></label>
+        <label class="campo"><span>Compás</span><input id="compas" type="text" placeholder="4/4"></label>
+      </div>
+      <label class="campo"><span>Notas para el grupo</span><textarea id="notas" rows="2" placeholder="Ej.: entra solo el piano; el coro se repite 2 veces al final"></textarea></label>
+    </section>
+
+    <section class="tarjeta paleta-caja">
+      <h2>Acordes del tono</h2>
+      <p class="ayuda">Toca un acorde para ponerlo donde está el cursor en la sección que estás editando.</p>
+      <div id="paleta" class="paleta"></div>
+      <div class="fila-campos">
+        <input id="acorde-libre" type="text" placeholder="Otro: Sol/Si, Mim7, Dsus4…" aria-label="Otro acorde">
+        <button id="poner-libre" type="button" class="boton-paso">Poner</button>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="titulo-bloque">Secciones</h2>
+      <div id="secciones" class="secciones-editor"></div>
+      <div class="agregar-seccion" id="agregar"></div>
+    </section>
+
+    <details class="tarjeta opcional" id="previa-caja">
+      <summary><h2>👁 Vista previa</h2></summary>
+      <div id="previa" class="cancion"></div>
+    </details>
+
+    <button id="guardar" type="button" class="boton principal">Guardar canción</button>
+    <p id="estado" class="estado"></p>
+    <div id="zona-peligro" hidden>
+      <button id="restaurar" type="button" class="boton" hidden>Deshacer mis cambios (volver a la versión del repertorio)</button>
+      <button id="borrar" type="button" class="boton peligro">Borrar canción</button>
+    </div>
+  </main>
+
+  <script type="module" src="js/pantalla-editor.js"></script>
+</body>
+</html>

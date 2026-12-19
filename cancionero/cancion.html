@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3a5f">
+  <title>Canción · Cancionero</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="css/cancionero.css">
+</head>
+<body>
+  <header class="cabecera cabecera-compacta">
+    <div class="cabecera-fila">
+      <a class="volver" href="index.html">← Repertorio</a>
+      <a id="editar" class="volver" href="editor.html">✎ Editar</a>
+    </div>
+    <h1 id="titulo">…</h1>
+    <p id="detalle" class="subtitulo"></p>
+  </header>
+
+  <div class="barra-herramientas" id="barra">
+    <div class="control-tono" role="group" aria-label="Tonalidad">
+      <button id="bajar" type="button" class="boton-paso" aria-label="Bajar medio tono">−½</button>
+      <select id="tono" aria-label="Elegir tonalidad"></select>
+      <button id="subir" type="button" class="boton-paso" aria-label="Subir medio tono">+½</button>
+    </div>
+    <button id="mas" type="button" class="boton-paso" aria-expanded="false" aria-controls="opciones">⚙</button>
+  </div>
+
+  <div id="opciones" class="opciones" hidden>
+    <div class="fila-opcion">
+      <span>Notación</span>
+      <div class="segmentado" role="group" aria-label="Notación">
+        <button type="button" data-notacion="latino">Do Re Mi</button>
+        <button type="button" data-notacion="americano">C D E</button>
+        <button type="button" data-notacion="numeros">1 2 3</button>
+      </div>
+    </div>
+    <div class="fila-opcion">
+      <span>Tamaño</span>
+      <div class="segmentado">
+        <button id="menos-letra" type="button" aria-label="Letra más pequeña">A−</button>
+        <button id="mas-letra" type="button" aria-label="Letra más grande">A+</button>
+      </div>
+    </div>
+    <label class="fila-opcion"><span>Solo acordes (sin letra)</span><input id="solo-acordes" type="checkbox"></label>
+    <label class="fila-opcion"><span>Tema oscuro</span><input id="oscuro" type="checkbox"></label>
+    <button id="fijar-tono" type="button" class="boton" hidden>Guardar este tono como el de la canción</button>
+  </div>
+
+  <nav id="saltos" class="saltos" aria-label="Secciones"></nav>
+
+  <main>
+    <p id="tono-info" class="tono-info"></p>
+    <div id="cancion" class="cancion"></div>
+    <p id="notas" class="ayuda notas"></p>
+  </main>
+
+  <script type="module" src="js/pantalla-cancion.js"></script>
+</body>
+</html>
