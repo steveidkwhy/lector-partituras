@@ -15,9 +15,9 @@ python3 -m http.server 8000
 ```
 
 Luego abre <http://localhost:8000> en Chrome o Edge.
+`localhost` cuenta como dirección segura, así que el micrófono funciona.
 
 Versión publicada: <https://steveidkwhy.github.io/lector-partituras/>
-`localhost` cuenta como dirección segura, así que el micrófono funciona.
 
 ## Pruebas automáticas
 
