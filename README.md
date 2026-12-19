@@ -2,7 +2,7 @@
 
 App web personal para aprender a leer partituras en piano, desde cero.
 
-**Estado:** Etapa 1, prototipo de las tres entradas (micrófono, MIDI y piano en pantalla).
+**Estado:** Etapa 3. Práctica con pentagrama en las 4 unidades del nivel 1. Se responde con el piano en pantalla y, de forma opcional, con micrófono o teclado MIDI.
 
 ## Cómo abrirla en tu computador
 
@@ -15,6 +15,8 @@ python3 -m http.server 8000
 ```
 
 Luego abre <http://localhost:8000> en Chrome o Edge.
+
+Versión publicada: <https://steveidkwhy.github.io/lector-partituras/>
 `localhost` cuenta como dirección segura, así que el micrófono funciona.
 
 ## Pruebas automáticas
@@ -30,7 +32,15 @@ repetidas, ruido ignorado y piano desafinado.
 ## Estructura
 
 ```
-index.html                 pantalla actual (prueba de entradas)
+index.html                 inicio: lista de unidades
+practica.html              ejercicio: nota en el pentagrama → tócala
+entradas.html              prueba y calibración de micrófono y MIDI
+niveles/nivel1.json        LECCIONES (separadas del código)
+lib/                       VexFlow 4.2.5 (dibuja las partituras, licencia MIT)
+js/partitura/pentagrama.js dibuja una nota con VexFlow
+js/ejercicio/sesion.js     lógica del ejercicio: elegir notas, medir aciertos y tiempo
+js/nucleo/progreso.js      historial de prácticas guardado en el dispositivo
+js/entradas/gestor.js      crea juntas las tres entradas
 css/estilos.css            diseño (primero para celular)
 js/nucleo/notas.js         nombres Do-Re-Mi, frecuencias, números MIDI
 js/nucleo/config.js        ajustes guardados en el dispositivo
@@ -50,3 +60,9 @@ pruebas/                   pruebas automáticas
 
 El audio del micrófono se analiza en memoria en tu dispositivo y se descarta.
 No se graba ni se envía a ningún sitio.
+
+## Cómo agregar o cambiar lecciones
+
+Edita `niveles/nivel1.json`. Cada unidad tiene un `pentagrama` (`sol`, `fa`
+o `piano`) y sus `notas` agrupadas por clave, escritas como `"Do4"`,
+`"Mi♭4"` o `"Fa♯3"`. No hace falta tocar el código.

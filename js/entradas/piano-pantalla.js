@@ -16,6 +16,7 @@ export class PianoPantalla {
     const blancas = [];
     for (let m = desde; m <= hasta; m++) if (!esTeclaNegra(m)) blancas.push(m);
     const ancho = 100 / blancas.length;
+    this.contenedor.style.minWidth = `${blancas.length * 40}px`; // teclas cómodas para el dedo
 
     for (let m = desde; m <= hasta; m++) {
       const tecla = document.createElement('button');
@@ -47,11 +48,36 @@ export class PianoPantalla {
     this.bus.emitir({ nota: midi, fuente: 'pantalla' });
   }
 
-  /** Ilumina una tecla un momento (para mostrar qué nota llegó). */
-  resaltar(midi, clase = 'resaltada') {
-    const tecla = this.contenedor.querySelector(`[data-nota="${midi}"]`);
+  tecla(midi) {
+    return this.contenedor.querySelector(`[data-nota="${midi}"]`);
+  }
+
+  /** Ilumina una tecla un momento: 'resaltada', 'bien' o 'mal'. */
+  resaltar(midi, clase = 'resaltada', ms = 350) {
+    const tecla = this.tecla(midi);
     if (!tecla) return;
     tecla.classList.add(clase);
-    setTimeout(() => tecla.classList.remove(clase), 350);
+    setTimeout(() => tecla.classList.remove(clase), ms);
+  }
+
+  /** Marca la tecla correcta como pista hasta que se quite. */
+  mostrarPista(midi) {
+    this.quitarPista();
+    this.tecla(midi)?.classList.add('pista');
+  }
+
+  quitarPista() {
+    this.contenedor.querySelectorAll('.pista').forEach((t) => t.classList.remove('pista'));
+  }
+
+  /** Muestra u oculta los nombres (Do, Re, Mi…) en las teclas. */
+  mostrarNombres(si) {
+    this.contenedor.classList.toggle('sin-nombres', !si);
+  }
+
+  /** Desplaza el piano para que se vea su centro. */
+  centrar() {
+    const caja = this.contenedor.parentElement;
+    caja.scrollLeft = (caja.scrollWidth - caja.clientWidth) / 2;
   }
 }

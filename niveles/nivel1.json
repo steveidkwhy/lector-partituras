@@ -1,0 +1,44 @@
+{
+  "id": "nivel1",
+  "titulo": "Nivel 1 · Leer notas una a una",
+  "unidades": [
+    {
+      "id": "sol",
+      "titulo": "Clave de sol",
+      "descripcion": "Las notas de la mano derecha, del Do central hacia arriba.",
+      "pentagrama": "sol",
+      "notas": {
+        "sol": ["Do4", "Re4", "Mi4", "Fa4", "Sol4", "La4", "Si4", "Do5", "Re5", "Mi5", "Fa5", "Sol5"]
+      }
+    },
+    {
+      "id": "fa",
+      "titulo": "Clave de fa",
+      "descripcion": "Las notas de la mano izquierda, del Do central hacia abajo.",
+      "pentagrama": "fa",
+      "notas": {
+        "fa": ["Fa2", "Sol2", "La2", "Si2", "Do3", "Re3", "Mi3", "Fa3", "Sol3", "La3", "Si3", "Do4"]
+      }
+    },
+    {
+      "id": "ambas",
+      "titulo": "Ambas claves",
+      "descripcion": "El sistema de piano completo: una nota a la vez, arriba o abajo.",
+      "pentagrama": "piano",
+      "notas": {
+        "sol": ["Do4", "Re4", "Mi4", "Fa4", "Sol4", "La4", "Si4", "Do5", "Re5", "Mi5", "Fa5", "Sol5"],
+        "fa": ["Fa2", "Sol2", "La2", "Si2", "Do3", "Re3", "Mi3", "Fa3", "Sol3", "La3", "Si3", "Do4"]
+      }
+    },
+    {
+      "id": "jazz",
+      "titulo": "Jazz",
+      "descripcion": "La escala de blues en Do: aparecen las primeras teclas negras (♭ y ♯).",
+      "pentagrama": "piano",
+      "notas": {
+        "sol": ["Do4", "Mi♭4", "Fa4", "Fa♯4", "Sol4", "Si♭4", "Do5"],
+        "fa": ["Do3", "Mi♭3", "Fa3", "Fa♯3", "Sol3", "Si♭3", "Do4"]
+      }
+    }
+  ]
+}

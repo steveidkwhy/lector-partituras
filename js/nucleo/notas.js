@@ -43,3 +43,38 @@ export function notaMasCercana(frecuencia, laReferencia = 440) {
   const midi = Math.round(exacto);
   return { midi, cents: Math.round((exacto - midi) * 100) };
 }
+
+// ---------- Notas escritas (como aparecen en la partitura) ----------
+// En la partitura no es lo mismo Re♯ que Mi♭, aunque sean la misma tecla.
+// Por eso las lecciones guardan las notas por su nombre escrito: "Mi♭4".
+
+const LETRAS = {
+  Do: { semitono: 0, vexflow: 'c' },
+  Re: { semitono: 2, vexflow: 'd' },
+  Mi: { semitono: 4, vexflow: 'e' },
+  Fa: { semitono: 5, vexflow: 'f' },
+  Sol: { semitono: 7, vexflow: 'g' },
+  La: { semitono: 9, vexflow: 'a' },
+  Si: { semitono: 11, vexflow: 'b' },
+};
+
+/**
+ * Lee un nombre como "Do4", "Mi♭4", "Fa♯3" (también "Mib4" o "Fa#3").
+ * @returns {{nombre:string, letra:string, alteracion:-1|0|1, octava:number, midi:number, vexflow:string}}
+ */
+export function leerNota(texto) {
+  const partes = /^(Do|Re|Mi|Fa|Sol|La|Si)(♯|#|♭|b)?(-?\d)$/.exec(texto.trim());
+  if (!partes) throw new Error(`Nota no válida: "${texto}"`);
+  const [, letra, signo, octavaTexto] = partes;
+  const alteracion = signo === '♯' || signo === '#' ? 1 : signo ? -1 : 0;
+  const octava = Number(octavaTexto);
+  const simbolo = alteracion === 1 ? '♯' : alteracion === -1 ? '♭' : '';
+  return {
+    nombre: `${letra}${simbolo}${octava}`,
+    letra,
+    alteracion,
+    octava,
+    midi: (octava + 1) * 12 + LETRAS[letra].semitono + alteracion,
+    vexflow: `${LETRAS[letra].vexflow}${alteracion === 1 ? '#' : alteracion === -1 ? 'b' : ''}/${octava}`,
+  };
+}

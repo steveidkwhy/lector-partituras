@@ -161,3 +161,48 @@ main {
 .opcional[open] summary::after { content: "▾"; }
 .opcional summary h2 { margin: 0; }
 .etiqueta { font-weight: 400; color: var(--suave); font-size: 0.9rem; }
+
+/* ---------- Navegación ---------- */
+.volver { color: #fff; opacity: 0.85; text-decoration: none; font-size: 0.9rem; display: inline-block; min-height: 32px; }
+.enlace-tarjeta { display: block; text-decoration: none; color: inherit; }
+.enlace-tarjeta strong { display: block; }
+a.boton { text-align: center; text-decoration: none; line-height: 44px; }
+
+/* ---------- Inicio: unidades ---------- */
+.unidades { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.unidad h2 { margin: 0 0 0.2rem; font-size: 1.3rem; }
+.unidad-numero { margin: 0; color: var(--suave); font-size: 0.85rem; }
+.unidad .ultima { margin: 0.4rem 0; font-size: 0.9rem; }
+
+/* ---------- Práctica ---------- */
+.cabecera-compacta { padding: 0.5rem 1rem 0.7rem; }
+.cabecera-fila { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.cabecera-compacta h1 { font-size: 1.2rem; }
+.barra-progreso { height: 6px; background: rgba(255, 255, 255, 0.25); border-radius: 3px; margin-top: 0.4rem; overflow: hidden; }
+.barra-progreso div { height: 100%; width: 0; background: #fff; transition: width 0.3s; }
+
+.zona-ejercicio { padding: 0.5rem 0.5rem 0.8rem; text-align: center; }
+.pentagrama { max-width: 560px; margin: 0 auto; }
+.pentagrama svg { display: block; max-height: 46vh; margin: 0 auto; }
+.mensaje { font-size: 1.25rem; font-weight: 600; margin: 0.3rem 0 0; min-height: 1.6em; }
+.mensaje.correcto { color: var(--correcto); }
+.mensaje.error { color: var(--error); }
+
+.zona-piano { padding: 0.6rem; }
+.entradas-extra { display: grid; gap: 0.4rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.entradas-extra .boton { font-size: 0.9rem; min-height: 44px; margin: 0.2rem 0; }
+
+.tecla.bien.blanca { background: #bfe5c9; }
+.tecla.bien.negra { background: var(--correcto); }
+.tecla.mal.blanca { background: #f5c2bf; }
+.tecla.mal.negra { background: var(--error); }
+.tecla.pista.blanca { background: #ffe58a; box-shadow: inset 0 -6px 0 #e0a800; }
+.tecla.pista.negra { background: #c99700; }
+.sin-nombres .tecla.blanca { color: transparent; }
+
+.resumen { text-align: center; }
+.resumen h2 { font-size: 1.4rem; }
+.cifras { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.8rem 0; }
+.cifras div { background: var(--fondo); border-radius: 10px; padding: 0.8rem 0.4rem; }
+.cifras strong { display: block; font-size: 2rem; color: var(--primario); }
+.cifras span { font-size: 0.85rem; color: var(--suave); }

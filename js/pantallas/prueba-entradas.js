@@ -1,21 +1,16 @@
-// Pantalla de la Etapa 1: conecta las tres entradas al bus y muestra
-// la nota recibida, sin importar de dónde venga.
+// Pantalla de prueba y calibración de entradas: muestra la nota recibida,
+// venga de donde venga.
 
-import { BusEntradas } from '../entradas/bus.js';
+import { crearEntradas } from '../entradas/gestor.js';
 import { EntradaMicrofono } from '../entradas/microfono.js';
 import { EntradaMidi } from '../entradas/midi.js';
 import { PianoPantalla } from '../entradas/piano-pantalla.js';
-import { Sintetizador } from '../audio/sintetizador.js';
 import { medirSilencio, afinarConLa } from '../audio/calibracion.js';
-import { cargarConfig, guardarConfig } from '../nucleo/config.js';
+import { guardarConfig } from '../nucleo/config.js';
 import { nombreNota } from '../nucleo/notas.js';
 
 const $ = (id) => document.getElementById(id);
-const config = cargarConfig();
-const bus = new BusEntradas();
-const sintetizador = new Sintetizador(bus);
-const microfono = new EntradaMicrofono(bus, config);
-const midi = new EntradaMidi(bus, config);
+const { config, bus, sintetizador, microfono, midi } = crearEntradas();
 const piano = new PianoPantalla($('piano'), bus, sintetizador, { desde: 48, hasta: 72 });
 
 const NOMBRE_FUENTE = { microfono: 'micrófono', midi: 'teclado MIDI', pantalla: 'piano en pantalla' };

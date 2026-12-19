@@ -30,8 +30,8 @@ Las tres entregan la nota en el mismo formato. Los ejercicios no dependen de la 
 ## Etapas
 
 1. ✅ Prototipo de las tres entradas y pantalla de nota recibida (falta prueba con piano real).
-2. Configuración del teclado: rango (25/49/61/76/88 o detectado), corrección de octava.
-3. Pentagrama (VexFlow) y ejercicio principal.
+2. Configuración del teclado (rango, octava): ajuste pequeño, solo para micrófono/MIDI.
+3. ✅ Pentagrama (VexFlow) y ejercicio principal: 20 notas por sesión, precisión y tiempo, pista tras 2 fallos.
 4. Unidades en JSON, repaso de notas falladas, estadísticas.
 5. Test inicial de ubicación y tests finales (85 %).
 6. Melodías de recompensa.

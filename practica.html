@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3a5f">
+  <title>Lector de partituras · Práctica</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-practica">
+  <header class="cabecera cabecera-compacta">
+    <a class="volver" href="./">← Inicio</a>
+    <div class="cabecera-fila">
+      <h1 id="titulo">Práctica</h1>
+      <p id="progreso" class="subtitulo"></p>
+    </div>
+    <div class="barra-progreso" aria-hidden="true"><div id="barra"></div></div>
+  </header>
+
+  <main>
+    <section id="zona-ejercicio" class="tarjeta zona-ejercicio">
+      <div id="pentagrama" class="pentagrama"></div>
+      <p id="mensaje" class="mensaje" aria-live="polite">Cargando…</p>
+    </section>
+
+    <section id="zona-piano" class="tarjeta zona-piano">
+      <div class="piano-desplazable"><div id="piano"></div></div>
+      <label class="campo casilla">
+        <input id="nombres-teclas" type="checkbox" checked>
+        <span>Mostrar nombres en las teclas</span>
+      </label>
+      <div class="entradas-extra">
+        <button id="usar-mic" class="boton" type="button">🎤 Responder con el micrófono</button>
+        <button id="usar-midi" class="boton" type="button" hidden>🎹 Responder con teclado MIDI</button>
+      </div>
+      <p id="entrada-estado" class="ayuda"></p>
+    </section>
+
+    <section id="resumen" class="tarjeta resumen" hidden aria-live="polite">
+      <h2>¡Sesión terminada!</h2>
+      <div class="cifras">
+        <div><strong id="r-precision"></strong><span>aciertos al primer intento</span></div>
+        <div><strong id="r-tiempo"></strong><span>tiempo medio por nota</span></div>
+      </div>
+      <p id="r-falladas"></p>
+      <a id="otra-vez" class="boton principal" href="">Practicar otra vez</a>
+      <a class="boton" href="./">Volver al inicio</a>
+    </section>
+  </main>
+
+  <script src="lib/vexflow-4.2.5-bravura.js"></script>
+  <script type="module" src="js/pantallas/practica.js"></script>
+</body>
+</html>
